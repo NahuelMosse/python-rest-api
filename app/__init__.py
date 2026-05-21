@@ -1,16 +1,19 @@
 from flask import Flask
 
 from .api_gateway import register_controllers
+from .bootstrap import load_models, setup_containers
 from .database import init_database
 from .enviroment import enviroment
 
+containers = setup_containers()
+
 
 def create_app() -> Flask:
-    app = Flask(__name__)
-    init_database(app, enviroment.database_url)
-    register_controllers(app)
-
-    return app
+    load_models()
+    flask_app = Flask(__name__)
+    init_database(flask_app, enviroment.database_url)
+    register_controllers(flask_app)
+    return flask_app
 
 
 app = create_app()

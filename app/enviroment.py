@@ -36,5 +36,6 @@ enviroment = SimpleNamespace(
     env=_optional("ENV", "development"),
     debug=_optional("DEBUG", "false").strip().lower() in TRUTHY_VALUES,
     port=int(_optional("PORT", "10000")),
+    db_schema=_required("DB_SCHEMA").strip(),
     database_url=_build_database_url(),
 )

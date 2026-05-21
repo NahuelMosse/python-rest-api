@@ -1,0 +1,33 @@
+@baseUrl = http://127.0.0.1:5000
+
+### Listar usuarios
+GET {{baseUrl}}/users
+Accept: application/json
+
+### Obtener usuario por ID
+GET {{baseUrl}}/users/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Crear usuario
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "nombre": "Juan",
+  "apellido": "Perez",
+  "legajo": "12345",
+  "email": "juan.perez@example.com"
+}
+
+### Actualizar usuario
+PUT {{baseUrl}}/users/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "nombre": "Juan",
+  "apellido": "Garcia",
+  "email": "juan.garcia@example.com"
+}
+
+### Eliminar usuario
+DELETE {{baseUrl}}/users/00000000-0000-0000-0000-000000000000
