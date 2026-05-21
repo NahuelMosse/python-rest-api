@@ -19,12 +19,12 @@ def _make_user(**kwargs) -> User:
     return User(**{**defaults, **kwargs})
 
 
-def test_list_returns_all_users():
+def test_get_all_returns_all_users():
     repo = create_autospec(AbstractUserRepository)
     users = [_make_user(), _make_user()]
     repo.find_all.return_value = users
 
-    result = UserUseCase(repo).list()
+    result = UserUseCase(repo).get_all()
 
     assert result == users
     repo.find_all.assert_called_once()
