@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 TMP_DIR = ROOT / ".tmp"
 VENV_DIR = ROOT / ".venv"
 VENV_PYTHON_LINUX = VENV_DIR / "bin" / "python"
@@ -53,8 +54,7 @@ def docker_compose(*args):
 
 
 def migrate():
-    print("No hay migraciones configuradas todavia. (placeholder migrate)")
-    return 0
+    return run([py(), "-m", "flask", "--app", "app", "db", "upgrade"])
 
 
 def seed():
@@ -80,6 +80,10 @@ def main():
     if cmd == "prod":
         if sys.platform == "win32":
             print("Error: gunicorn no corre en Windows. Usá 'make dev' para desarrollo local.")
+            return 1
+        if migrate() != 0:
+            return 1
+        if seed() != 0:
             return 1
         port = os.getenv("PORT", "10000")
         return run([py(), "-m", "gunicorn", "-w", "1", "-b", f"0.0.0.0:{port}", "app:app"])
