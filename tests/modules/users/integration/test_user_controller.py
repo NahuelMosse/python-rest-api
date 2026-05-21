@@ -33,7 +33,7 @@ def mock_use_case():
 
 def test_list_users_returns_200(client, mock_use_case):
     user = _make_user()
-    mock_use_case.list.return_value = [user]
+    mock_use_case.get_all.return_value = [user]
 
     with containers["users"].use_case.override(mock_use_case):
         response = client.get("/users")

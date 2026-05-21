@@ -8,7 +8,7 @@ class UserUseCase:
     def __init__(self, repository: AbstractUserRepository):
         self.repository = repository
 
-    def list(self) -> list[User]:
+    def get_all(self) -> list[User]:
         return self.repository.find_all()
 
     def get(self, user_id: UUID) -> User | None:

@@ -13,7 +13,7 @@ users_blueprint = Blueprint("users", __name__)
 @users_blueprint.get("/users")
 @inject
 def list_users(use_case: UserUseCase = Provide[UsersContainer.use_case]):
-    return jsonify([u.to_dict() for u in use_case.list()])
+    return jsonify([u.to_dict() for u in use_case.get_all()])
 
 
 @users_blueprint.get("/users/<uuid:user_id>")
