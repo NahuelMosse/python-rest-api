@@ -10,9 +10,18 @@ containers = setup_containers()
 
 def create_app() -> Flask:
     load_models()
-    flask_app = Flask(__name__)
+    flask_app = Flask(
+        __name__,
+        static_folder="../static",
+        static_url_path="",
+    )
     init_database(flask_app, enviroment.database_url)
     register_controllers(flask_app)
+
+    @flask_app.route("/")
+    def index():
+        return flask_app.send_static_file("index.html")
+
     return flask_app
 
 
