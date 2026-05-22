@@ -33,7 +33,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
-          pip install bandit
 
       - name: Unit tests
         run: python -m pytest -q -s -p no:cacheprovider --basetemp .tmp/pytest tests/modules/*/unit
