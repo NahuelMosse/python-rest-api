@@ -32,7 +32,7 @@ def _build_database_url() -> str:
     return f"{base_url}?options={options}"
 
 
-enviroment = SimpleNamespace(
+environment = SimpleNamespace(
     env=_optional("ENV", "development"),
     debug=_optional("DEBUG", "false").strip().lower() in TRUTHY_VALUES,
     port=int(_optional("PORT", "10000")),

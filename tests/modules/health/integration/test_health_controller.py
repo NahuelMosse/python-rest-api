@@ -1,5 +1,5 @@
 from app import create_app
-from app.enviroment import enviroment
+from app.environment import environment
 
 
 def test_get_health_returns_200_and_payload() -> None:
@@ -9,4 +9,4 @@ def test_get_health_returns_200_and_payload() -> None:
     response = client.get("/health")
 
     assert response.status_code == 200
-    assert response.get_json() == {"status": "ok", "env": enviroment.env}
+    assert response.get_json() == {"status": "ok", "env": environment.env}
