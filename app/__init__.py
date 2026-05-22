@@ -3,7 +3,7 @@ from flask import Flask
 from .api_gateway import register_controllers
 from .bootstrap import load_models, setup_containers
 from .database import init_database
-from .enviroment import enviroment
+from .environment import environment
 
 containers = setup_containers()
 
@@ -15,7 +15,7 @@ def create_app() -> Flask:
         static_folder="../static",
         static_url_path="",
     )
-    init_database(flask_app, enviroment.database_url)
+    init_database(flask_app, environment.database_url)
     register_controllers(flask_app)
 
     @flask_app.route("/")
